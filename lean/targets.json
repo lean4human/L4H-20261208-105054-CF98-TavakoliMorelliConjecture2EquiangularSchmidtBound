@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105054-CF98-TavakoliMorelliConjecture2EquiangularSchmidtBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the $n\\times n$ table of joint outcome probabilities when Alice and Bob each perform an equiangular measurement on their part of $\\rho$.\n\n$$\n(P_n)_{ab}=\\operatorname{tr}\\bigl[\\rho(E^A_a\\otimes E^B_b)\\bigr].\n$$\n\nShow that every state of Schmidt number at most $r$ satisfies\n\n$$\n\\|P_n\\|_{\\mathrm{tr}}\\leq \\frac{d(d-1)+r(n-d)}{n(n-1)}.\n$$",
+          "title": "Tavakoli–Morelli Conjecture 2 on the Schmidt-number bound for equiangular measurements",
+          "value": "A violation of this bound certifies Schmidt number greater than r from joint local measurement statistics. The bound strengthens Eq. (51) for incomplete EAMs with $d<n<d^2$ and $r>1$."
+        },
+        "zh": {
+          "statement": "Alice 与 Bob 分别对 $\\rho$ 的各自子系统进行等角测量。设 $P_n$ 是记录联合结果概率的 $n\\times n$ 矩阵。\n\n$$\n(P_n)_{ab}=\\operatorname{tr}\\bigl[\\rho(E^A_a\\otimes E^B_b)\\bigr].\n$$\n\n证明每个 Schmidt 数至多为 $r$ 的状态都满足\n\n$$\n\\|P_n\\|_{\\mathrm{tr}}\\leq \\frac{d(d-1)+r(n-d)}{n(n-1)}.\n$$",
+          "title": "Tavakoli–Morelli 猜想 2：等角测量的 Schmidt 数界",
+          "value": "联合局部测量得到的概率矩阵若违反此界，即可判定 Schmidt 数大于 r。当 $d<n<d^2$ 且 $r>1$ 时，该界加强了式（51）给出的不完备等角测量判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Simon Morelli"
+        ],
+        "locator": "arXiv:2402.09972v2, §V.A (Equiangular measurements), p. 7, Conjecture 2, Eq. (52). EAM normalization and overlaps are in Eqs. (49)–(50). See §II.A, Eq. (2) for Schmidt number, and Eq. (8) for the joint table.",
+        "path": "README.md",
+        "prior_credit": "Tavakoli and Morelli formulated Conjecture 2 and proved Eq. (51) in Appendix C. The paper records agreement of the bounds when r = 1 or n = d². The cited TrureTuring theorem proves Eq. (52) for both parties using the same d and n and independently chosen EAMs.",
+        "revision": "4384c4a3e8ab48384b99f7896d41e1cad9d2fbfd",
+        "sha256": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5"
+      },
+      "state": "preparing",
+      "target_digest": "cf79dd87d231d3fe493b8cc2678d74629617e867e7b1f6832ccada80d71591c7"
+    }
+  }
 }
