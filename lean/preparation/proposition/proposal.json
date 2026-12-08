@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d,n,r$ be integers with $1\\leq d$, $n>d$, and $1\\leq r\\leq d$. The two local spaces are both $\\mathbb C^d$ and each measurement has $n$ outcomes. For each side $X\\in\\{A,B\\}$ independently, take unit vectors $\\psi^X_1,\\dots,\\psi^X_n\\in\\mathbb C^d$ satisfying Eqs. (49) and (50).",
+      "id": "domain",
+      "lean_fragment": "∀ (d n r : ℕ), 1 ≤ d → d < n → 1 ≤ r → r ≤ d →\n    ∀ (A B : Fin n → TavakoliMorelliEAM.UnitKet (Fin d)),\n      TavakoliMorelliEAM.IsEAM A → TavakoliMorelliEAM.IsEAM B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{a=1}^n |\\psi^X_a\\rangle\\langle\\psi^X_a|=\\frac nd I_d,\\qquad |\\langle\\psi^X_a\\mid\\psi^X_b\\rangle|^2=\\frac{n-d}{d(n-1)}\\quad(a\\ne b).\n$$\n\nUse the effects\n\n$$\nE^X_a=\\frac{d}{n}|\\psi^X_a\\rangle\\langle\\psi^X_a|.\n$$",
+      "id": "measurement",
+      "lean_fragment": "(∑ a, projector (u a)) = ((n : ℂ) / (d : ℂ)) • (1 : LocalMatrix d) ∧\n  ∀ a b, a ≠ b → ‖dotProduct (star (u a).val) (u b).val‖ ^ 2 =\n    ((n : ℝ) - (d : ℝ)) / ((d : ℝ) * ((n : ℝ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bipartite density operator $\\rho$ has Schmidt number at most $r$. Equivalently, it has a finite ensemble decomposition\n\n$$\n\\rho=\\sum_k p_k|u_k\\rangle\\langle u_k|,\\qquad p_k\\geq 0,\\qquad \\sum_k p_k=1.\n$$\n\nEach $u_k$ is a unit vector of Schmidt rank at most $r$, so its coefficient matrix in a product basis has rank at most $r$.",
+      "id": "state",
+      "lean_fragment": "∃ (N : ℕ) (p : Fin N → ℝ) (u : Fin N → UnitKet (Fin d × Fin d)),\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧\n    (∀ k, (coefficientMatrix (u k)).rank ≤ r) ∧\n    ρ = ∑ k, (p k : ℂ) • projector (u k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(P_n)_{ab}=\\operatorname{tr}\\bigl[\\rho(E^A_a\\otimes E^B_b)\\bigr].",
+      "id": "joint-table",
+      "lean_fragment": "Matrix.of fun a b => (ρ * Matrix.kronecker (effect A a) (effect B b)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace norm $\\|P_n\\|_{\\mathrm{tr}}=\\operatorname{tr}\\sqrt{P_n^\\dagger P_n}$ is the sum of the singular values of the probability table.",
+      "id": "norm",
+      "lean_fragment": "(CFC.sqrt (P.conjTranspose * P)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|P_n\\|_{\\mathrm{tr}}\\leq \\frac{d(d-1)+r(n-d)}{n(n-1)}.",
+      "id": "bound",
+      "lean_fragment": "TavakoliMorelliEAM.traceNorm (TavakoliMorelliEAM.probabilityTable ρ A B) ≤\n          ((d : ℝ) * ((d : ℝ) - 1) + (r : ℝ) * ((n : ℝ) - (d : ℝ))) /\n            ((n : ℝ) * ((n : ℝ) - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4384c4a3e8ab48384b99f7896d41e1cad9d2fbfd",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 2 improves Eq. (51) by (r−1)(d²−n)/(n(n−1)) for incomplete equiangular measurements when r>1. The statement applies to independently chosen measurements on both parties.",
+      "credit": "Armin Tavakoli and Simon Morelli posed Conjecture 2 in 2024, in Enhanced Schmidt number criteria based on correlation trace norms, §V.A, Eq. (52), https://arxiv.org/html/2402.09972v2#Thmconjecture2. Appendix C establishes Eq. (51). The later proof of Eq. (52) is due to TrureTuring, pinned at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Joint local measurement statistics give an upper bound on the correlation trace norm for states within a specified Schmidt-number budget. A violation certifies a higher Schmidt number.",
+      "statement": "Let $P_n$ be the $n\\times n$ table of joint outcome probabilities when Alice and Bob each perform an equiangular measurement on their part of $\\rho$.\n\n$$\n(P_n)_{ab}=\\operatorname{tr}\\bigl[\\rho(E^A_a\\otimes E^B_b)\\bigr].\n$$\n\nShow that every state of Schmidt number at most $r$ satisfies\n\n$$\n\\|P_n\\|_{\\mathrm{tr}}\\leq \\frac{d(d-1)+r(n-d)}{n(n-1)}.\n$$",
+      "title": "Tavakoli–Morelli Conjecture 2 on the Schmidt-number bound for equiangular measurements"
+    },
+    "zh": {
+      "contribution": "当 d<n<d² 且 r>1 时，猜想 2 将式（51）的上界降低 (r−1)(d²−n)/(n(n−1))。双方在相同局部维数和结果数下各自独立选取等角测量。",
+      "credit": "Armin Tavakoli 与 Simon Morelli 于 2024 年在《Enhanced Schmidt number criteria based on correlation trace norms》第 V.A 节提出猜想 2，见式（52）及 https://arxiv.org/html/2402.09972v2#Thmconjecture2。原文附录 C 证明式（51）。式（52）的后续形式化证明见 TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1。",
+      "motivation": "双方局部测量的联合概率给出检验 Schmidt 数的迹范数判据。若实验测得的迹范数超过上界，即可判定 Schmidt 数超过给定的 r。",
+      "statement": "Alice 与 Bob 分别对 $\\rho$ 的各自子系统进行等角测量。设 $P_n$ 是记录联合结果概率的 $n\\times n$ 矩阵。\n\n$$\n(P_n)_{ab}=\\operatorname{tr}\\bigl[\\rho(E^A_a\\otimes E^B_b)\\bigr].\n$$\n\n证明每个 Schmidt 数至多为 $r$ 的状态都满足\n\n$$\n\\|P_n\\|_{\\mathrm{tr}}\\leq \\frac{d(d-1)+r(n-d)}{n(n-1)}.\n$$",
+      "title": "Tavakoli–Morelli 猜想 2：等角测量的 Schmidt 数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105054-CF98-TavakoliMorelliConjecture2EquiangularSchmidtBound",
+  "review_scope": {
+    "boundary_cases": "The indexed one-dimensional POVM gives equality 1/n. At r=1 or n=d² the bound agrees with Eq. (51). At r=d all density matrices can be represented by admissible pure-state ensembles.",
+    "correspondence": {
+      "conclusion": "The trace norm of the joint probability table is at most the real quotient in Eq. (52).",
+      "correspondence": "The upper-budget phrasing is equivalent to the exact-Schmidt-number family in the paper because the right side increases with r. The manuscript's formulas match the registered Lean statement and the stored Chinese and English readings.",
+      "definitions": "Unit complex kets, normalized rank-one effects, Schmidt-number ensembles, joint Born probabilities and the singular-value sum are all represented explicitly.",
+      "hypotheses": "Both subsystems have dimension d and n>d outcomes. Two indexed EAMs may be chosen independently. The mixed state has a probability ensemble of unit kets with coefficient-matrix rank ≤r.",
+      "reviewer": "site-review-bW6BkPvNZmGik6OEtmk-DkoHDXo9_YrI9piQH10ZpSc",
+      "scope": "The inequality covers all admissible equal-dimensional, equal-outcome EAM pairs and includes the complete SIC boundary. Conjecture 1 concerns a SIC–MUB equality, and Conjecture 3 concerns a bound for incomplete MUBs.",
+      "source_statement": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2, §V.A, p. 7, Conjecture 2, Eq. (52), read with §II.A Eq. (2), Eq. (8), and the EAM definitions in Eqs. (49)–(50)."
+    },
+    "dependencies": "The target uses Mathlib's matrix order and rank. The independent subsequent solution uses TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 and its declaration TavakoliMorelliIncompleteEAM.result.",
+    "domains": "Finite complex local spaces of common positive dimension d, common natural outcome count n>d, all 1≤r≤d, and all qualifying bipartite density operators.",
+    "nonvacuity": "The qubit trine realizes d=2,n=3, and a product state is an admissible rank-one example. The inequality quantifies over families satisfying the EAM conditions in each dimension.",
+    "preparer": "site-publication-4384c4a3e8ab48384b99f7896d41e1cad9d2fbfd",
+    "reviewer": "site-review-bW6BkPvNZmGik6OEtmk-DkoHDXo9_YrI9piQH10ZpSc",
+    "source_sha256": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5",
+    "target_digest": "cf79dd87d231d3fe493b8cc2678d74629617e867e7b1f6832ccada80d71591c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Simon Morelli"
+    ],
+    "locator": "arXiv:2402.09972v2, §V.A (Equiangular measurements), p. 7, Conjecture 2, Eq. (52). EAM normalization and overlaps are in Eqs. (49)–(50). See §II.A, Eq. (2) for Schmidt number, and Eq. (8) for the joint table.",
+    "path": "README.md",
+    "prior_credit": "Tavakoli and Morelli formulated Conjecture 2 and proved Eq. (51) in Appendix C. The paper records agreement of the bounds when r = 1 or n = d². The cited TrureTuring theorem proves Eq. (52) for both parties using the same d and n and independently chosen EAMs.",
+    "revision": "4384c4a3e8ab48384b99f7896d41e1cad9d2fbfd",
+    "sha256": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5"
+  },
+  "source_digest": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5",
+  "sources": {
+    "README.md": {
+      "sha256": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev TavakoliMorelliEAM.UnitKet (ι : Type) [Fintype ι] :=\n  {u : ι → ℂ // ∑ i, ‖u i‖ ^ 2 = 1}\n\nabbrev TavakoliMorelliEAM.LocalMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev TavakoliMorelliEAM.StateMatrix (d : ℕ) :=\n  Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n\nnoncomputable def TavakoliMorelliEAM.projector {ι : Type} [Fintype ι] (u : UnitKet ι) :\n    Matrix ι ι ℂ :=\n  Matrix.vecMulVec u.val (star u.val)\n\nnoncomputable def TavakoliMorelliEAM.coefficientMatrix {d : ℕ} (u : UnitKet (Fin d × Fin d)) :\n    LocalMatrix d :=\n  Matrix.of fun i j => u.val (i, j)\n\n/-- A finite probability mixture of normalized kets of Schmidt rank at most r. -/\nnoncomputable def TavakoliMorelliEAM.SchmidtNumberLE {d : ℕ} (ρ : StateMatrix d) (r : ℕ) : Prop :=\n  ∃ (N : ℕ) (p : Fin N → ℝ) (u : Fin N → UnitKet (Fin d × Fin d)),\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧\n    (∀ k, (coefficientMatrix (u k)).rank ≤ r) ∧\n    ρ = ∑ k, (p k : ℂ) • projector (u k)\n\n/-- The resolution of the identity and the common squared overlap in Eqs. (49) and (50). -/\nnoncomputable def TavakoliMorelliEAM.IsEAM {d n : ℕ} (u : Fin n → UnitKet (Fin d)) : Prop :=\n  (∑ a, projector (u a)) = ((n : ℂ) / (d : ℂ)) • (1 : LocalMatrix d) ∧\n  ∀ a b, a ≠ b → ‖dotProduct (star (u a).val) (u b).val‖ ^ 2 =\n    ((n : ℝ) - (d : ℝ)) / ((d : ℝ) * ((n : ℝ) - 1))\n\nnoncomputable def TavakoliMorelliEAM.effect {d n : ℕ} (u : Fin n → UnitKet (Fin d))\n    (a : Fin n) : LocalMatrix d :=\n  ((d : ℂ) / (n : ℂ)) • projector (u a)\n\n/-- The joint outcome probabilities from Born's rule, viewed as complex entries. -/\nnoncomputable def TavakoliMorelliEAM.probabilityTable {d n : ℕ} (ρ : StateMatrix d)\n    (A B : Fin n → UnitKet (Fin d)) : Matrix (Fin n) (Fin n) ℂ :=\n  Matrix.of fun a b => (ρ * Matrix.kronecker (effect A a) (effect B b)).trace\n\n/-- The sum of the singular values. -/\nnoncomputable def TavakoliMorelliEAM.traceNorm {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  (CFC.sqrt (P.conjTranspose * P)).trace.re\n\n/-- Tavakoli and Morelli, arXiv:2402.09972v2, Conjecture 2, Eq. (52). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n r : ℕ), 1 ≤ d → d < n → 1 ≤ r → r ≤ d →\n    ∀ (A B : Fin n → TavakoliMorelliEAM.UnitKet (Fin d)),\n      TavakoliMorelliEAM.IsEAM A → TavakoliMorelliEAM.IsEAM B →\n      ∀ (ρ : TavakoliMorelliEAM.StateMatrix d), TavakoliMorelliEAM.SchmidtNumberLE ρ r →\n        TavakoliMorelliEAM.traceNorm (TavakoliMorelliEAM.probabilityTable ρ A B) ≤\n          ((d : ℝ) * ((d : ℝ) - 1) + (r : ℝ) * ((n : ℝ) - (d : ℝ))) /\n            ((n : ℝ) * ((n : ℝ) - 1))\n",
+    "state": "preparing",
+    "target_digest": "cf79dd87d231d3fe493b8cc2678d74629617e867e7b1f6832ccada80d71591c7"
+  },
+  "target_id": "proposition"
+}

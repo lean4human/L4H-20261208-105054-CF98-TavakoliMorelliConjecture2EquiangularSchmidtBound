@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index n starts at d+1. For d=1, r=1 and uniform labeled effects give equality.",
+      "clause": "domain",
+      "conclusion": "Equation (52) applies to the joint table of the two families.",
+      "definitions": "Fin d indexes an orthonormal coordinate basis of each complex local space. Fin n indexes the outcomes on each side.",
+      "dependencies": "The open statement is universal over existing EAMs. Eq. (51)'s extension to unequal local parameters concerns that preceding inequality.",
+      "hypotheses": "The common d and common n come from the paragraph following Eq. (51).",
+      "nonvacuity": "A qubit trine with d=2, n=3 is an incomplete EAM. For instance, unit kets (1,ω^a)/√2 for a=0,1,2, with ω a primitive cube root of unity, have projector sum (3/2)I and squared off-diagonal overlap 1/4.",
+      "quantifiers": "Every positive d, n>d, and rank budget in 1≤r≤d, with each side's EAM chosen independently.",
+      "scope_and_credit": "Tavakoli and Morelli, §V.A, Eqs. (49)–(52).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive dimension and n>d make both scale factors and the overlap denominator well defined. The family at n=d² gives the SIC case for d>1.",
+      "clause": "measurement",
+      "conclusion": "The effects are positive rank-one matrices whose sum is the identity.",
+      "definitions": "UnitKet supplies the norm-square condition. Projector is uu†, and effect scales it by d/n.",
+      "dependencies": "Matrix.vecMulVec and conjugation express the outer product and complex inner product in the stated bases.",
+      "hypotheses": "Both families satisfy the tight-frame identity and the squared inner-product identity.",
+      "nonvacuity": "In the qubit trine, the effect scale is 2/3 and each family sums to the identity.",
+      "quantifiers": "For each family, sum over all outcomes and require the overlap identity for each pair of different labels.",
+      "scope_and_credit": "Tavakoli and Morelli, §V.A, Eqs. (49) and (50).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization excludes empty ensembles. Rank one includes product states, and r=d includes every bipartite density matrix in this domain.",
+      "clause": "state",
+      "conclusion": "The mathematical upper-budget formulation is equivalent to the family of exact-Schmidt-number inequalities, by applying Eq. (52) at the actual Schmidt number and using its positive slope in r.",
+      "definitions": "The Schmidt rank of a normalized pure ket equals its complex coefficient-matrix rank by singular value decomposition. Equation (2) minimizes the maximum pure-state rank over convex decompositions.",
+      "dependencies": "In finite dimension the convex hull of the compact set of rank-bounded unit projectors is closed and admits finite convex decompositions by Carathéodory's theorem.",
+      "hypotheses": "Nonnegative real weights sum to one, and each ket is unit and has coefficient rank at most r. Their projector mixture is positive semidefinite with trace one.",
+      "nonvacuity": "A normalized product ket gives a one-element qualifying ensemble for every r≥1.",
+      "quantifiers": "Every bipartite state admitting an ensemble within the rank budget is covered.",
+      "scope_and_credit": "Tavakoli and Morelli, §II.A, Eq. (2), and §V.A, Eq. (52).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=1, each local effect is the scalar 1/n and the only state is the scalar one, so every joint entry is 1/n².",
+      "clause": "joint-table",
+      "conclusion": "The complex trace equals the real nonnegative Born probability. Completeness of both POVMs makes the sum of entries one.",
+      "definitions": "The Kronecker product represents the tensor product of the two measurement effects in the product basis.",
+      "dependencies": "Eq. (8) gives the Born table for the SIC case. §V.A replaces the SIC effects with the scaled EAM effects.",
+      "hypotheses": "The density operator and both effects are Hermitian and positive semidefinite.",
+      "nonvacuity": "For a product state, the table is the outer product of the two probability vectors.",
+      "quantifiers": "There is one matrix entry for each ordered pair of local outcome labels.",
+      "scope_and_credit": "Tavakoli and Morelli, Eqs. (8) and (49), and §V.A's definition of P_n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values enter the sum as zero, including for rank-deficient tables.",
+      "clause": "norm",
+      "conclusion": "The square root has real trace, captured by Complex.re.",
+      "definitions": "The trace norm is the trace of the positive semidefinite square root of P†P, which sums the singular values.",
+      "dependencies": "Mathlib's matrix-order instance supplies the positive matrix square root through CFC.sqrt.",
+      "hypotheses": "P†P is positive semidefinite for every finite matrix P.",
+      "nonvacuity": "A uniform n×n table with entries 1/n² has one nonzero singular value 1/n.",
+      "quantifiers": "Applies to the entire n×n joint table of any two qualifying EAMs.",
+      "scope_and_credit": "Tavakoli and Morelli's correlation trace norm in arXiv:2402.09972v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right sides of Eqs. (51) and (52) differ by (r−1)(d²−n)/(n(n−1)) and agree at r=1 or n=d².",
+      "clause": "bound",
+      "conclusion": "The trace norm of P_n has Eq. (52) as an upper bound. Its violation certifies Schmidt number greater than r.",
+      "definitions": "The numerator is d(d−1)+r(n−d) and the denominator is n(n−1) in real arithmetic.",
+      "dependencies": "Appendix C proves Eq. (51). The fixed TrureTuring declaration TavakoliMorelliIncompleteEAM.result gives Eq. (52).",
+      "hypotheses": "The denominator is positive and the coefficient of r is positive because n>d≥1.",
+      "nonvacuity": "The conjecture includes incomplete EAMs such as the qubit trine and gives a strict improvement of the bound when d<n<d² and r>1.",
+      "quantifiers": "All admissible d, n, r, local EAM pairs and bipartite states enter the one-sided inequality.",
+      "scope_and_credit": "Tavakoli and Morelli posed Conjecture 2 in 2024. TrureTuring supplies the later full formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "935e08db3eae7ab4a4aa4b2fd644e014d9888bf1e9d4d1483ea44b2dc4bf0409",
+  "repository": "lean4human/L4H-20261208-105054-CF98-TavakoliMorelliConjecture2EquiangularSchmidtBound",
+  "reviewer_operation": "site-review-bW6BkPvNZmGik6OEtmk-DkoHDXo9_YrI9piQH10ZpSc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The February 2024 v1 and December 2024 v2 both print Conjecture 2 with the same Eq. (52). Section V.A fixes the two local EAMs with common d and n and gives Eqs. (49) and (50). Section II.A Eq. (2) and the table formula in Eq. (8) supply the state and probability definitions. The manuscript’s upper-budget wording follows from the literal exact-number form by monotonicity in r and implies it by specialization. Appendix C derives Eq. (51), and the same paper's Conjectures 1 and 3 concern different measurement comparisons. The fixed target preserves all quantifiers and the direction of Eq. (52). The portal translations preserve the same hypotheses and bound.",
+  "source_digest": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5",
+  "target_id": "proposition"
+}
