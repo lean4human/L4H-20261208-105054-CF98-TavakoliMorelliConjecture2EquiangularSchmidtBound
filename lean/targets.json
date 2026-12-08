@@ -24,6 +24,30 @@
           "value": "联合局部测量得到的概率矩阵若违反此界，即可判定 Schmidt 数大于 r。当 $d<n<d^2$ 且 $r>1$ 时，该界加强了式（51）给出的不完备等角测量判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The indexed one-dimensional POVM gives equality 1/n. At r=1 or n=d² the bound agrees with Eq. (51). At r=d all density matrices can be represented by admissible pure-state ensembles.",
+        "correspondence": {
+          "conclusion": "The trace norm of the joint probability table is at most the real quotient in Eq. (52).",
+          "correspondence": "The upper-budget phrasing is equivalent to the exact-Schmidt-number family in the paper because the right side increases with r. The manuscript's formulas match the registered Lean statement and the stored Chinese and English readings.",
+          "definitions": "Unit complex kets, normalized rank-one effects, Schmidt-number ensembles, joint Born probabilities and the singular-value sum are all represented explicitly.",
+          "hypotheses": "Both subsystems have dimension d and n>d outcomes. Two indexed EAMs may be chosen independently. The mixed state has a probability ensemble of unit kets with coefficient-matrix rank ≤r.",
+          "reviewer": "site-review-bW6BkPvNZmGik6OEtmk-DkoHDXo9_YrI9piQH10ZpSc",
+          "scope": "The inequality covers all admissible equal-dimensional, equal-outcome EAM pairs and includes the complete SIC boundary. Conjecture 1 concerns a SIC–MUB equality, and Conjecture 3 concerns a bound for incomplete MUBs.",
+          "source_statement": "Armin Tavakoli and Simon Morelli, arXiv:2402.09972v2, §V.A, p. 7, Conjecture 2, Eq. (52), read with §II.A Eq. (2), Eq. (8), and the EAM definitions in Eqs. (49)–(50)."
+        },
+        "dependencies": "The target uses Mathlib's matrix order and rank. The independent subsequent solution uses TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 and its declaration TavakoliMorelliIncompleteEAM.result.",
+        "domains": "Finite complex local spaces of common positive dimension d, common natural outcome count n>d, all 1≤r≤d, and all qualifying bipartite density operators.",
+        "evidence": {
+          "audit_sha256": "095d4881ecd2bb78c724795ee814041e74f1bc7ab681174f5186743e26e92fd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "935e08db3eae7ab4a4aa4b2fd644e014d9888bf1e9d4d1483ea44b2dc4bf0409"
+        },
+        "nonvacuity": "The qubit trine realizes d=2,n=3, and a product state is an admissible rank-one example. The inequality quantifies over families satisfying the EAM conditions in each dimension.",
+        "preparer": "site-publication-4384c4a3e8ab48384b99f7896d41e1cad9d2fbfd",
+        "reviewer": "site-review-bW6BkPvNZmGik6OEtmk-DkoHDXo9_YrI9piQH10ZpSc",
+        "source_sha256": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5",
+        "target_digest": "cf79dd87d231d3fe493b8cc2678d74629617e867e7b1f6832ccada80d71591c7"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -35,7 +59,7 @@
         "revision": "4384c4a3e8ab48384b99f7896d41e1cad9d2fbfd",
         "sha256": "a0cffaebe2142533eaee762f47b8736629f48b683ecea111e10f3d967d7daaf5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf79dd87d231d3fe493b8cc2678d74629617e867e7b1f6832ccada80d71591c7"
     }
   }
